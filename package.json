@@ -1,0 +1,24 @@
+{
+  "name": "saporito-kitchen",
+  "version": "1.0.0",
+  "description": "Saporito Kitchen online ordering app with PayPal Sandbox checkout",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mysql": "^2.18.1",
+    "request": "^2.88.2"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  }
+}
