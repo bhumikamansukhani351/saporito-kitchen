@@ -21,7 +21,7 @@ The SQL files do not contain customer, order, or payment records.
 ## Local setup
 
 1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env`.
+2. Review the environment variable reference below for the app settings.
 3. Set a long random `SESSION_SECRET` and your local database values in `.env`.
 4. Add your PayPal Sandbox Client ID and Client Secret to `.env`. Keep the Client Secret private.
 5. Start the app with `npm start`, then open `http://localhost:8080`.
