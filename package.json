@@ -15,7 +15,7 @@
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
-    "mysql": "^2.18.1",
+    "mysql2": "^3.27.0",
     "request": "^2.88.2"
   },
   "engines": {
