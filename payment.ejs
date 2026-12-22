@@ -161,6 +161,7 @@
       <h2>Total: $<%= total %></h2>
       <div style="width:400px; margin:50px auto;">
     <div id="paypal-button-container"></div>
+    <div id="card-button-container"></div>
 </div>
     </div>
 
@@ -273,27 +274,11 @@
   </script>
   <!-- End Google Map -->
 
-</body>
-
-</html>
-
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>PayPal Payment</title>
-
-    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID"></script>
-</head>
-
-<body>
-
-    
-    <div id="paypal-button-container"></div>
-
+  <% if (paypalReady) { %>
+    <script src="https://www.paypal.com/sdk/js?client-id=<%= encodeURIComponent(paypalClientId) %>&amp;currency=<%= encodeURIComponent(paypalCurrency) %>"></script>
     <script>
-
-        paypal.Buttons({
+      (() => {
+const checkoutOptions = {
 
             createOrder: function(data, actions) {
 
@@ -338,10 +323,16 @@ onError: function(err) {
 }
             
 
-        }).render("#paypal-button-container");
-
+        };
+        paypal.Buttons({ ...checkoutOptions, fundingSource: paypal.FUNDING.PAYPAL })
+          .render("#paypal-button-container");
+        const cardButtons = paypal.Buttons({ ...checkoutOptions, fundingSource: paypal.FUNDING.CARD });
+        if (cardButtons.isEligible()) {
+          cardButtons.render("#card-button-container");
+        }
+      })();
     </script>
-
+  <% } %>
 </body>
-</html>
 
+</html>
