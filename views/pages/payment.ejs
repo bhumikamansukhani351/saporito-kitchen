@@ -389,6 +389,10 @@
 
             const result = await response.json();
 
+            if (result.redirect) {
+              window.location.assign(result.redirect);
+            }
+
             if (!response.ok || !result.id) {
               throw new Error(result.error || 'Unable to create PayPal order.');
             }
@@ -425,6 +429,8 @@
           onError: function(error) {
 
             console.error('PayPal payment error:', error);
+
+            if (error && error.message === 'Your cart is empty.') return;
 
             alert('Payment could not be completed. Please try again.');
 
