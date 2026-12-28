@@ -56,6 +56,10 @@ function hasConfiguredValue(value) {
 
 function requireCart(req, res, next) {
   if (!Array.isArray(req.session.cart) || req.session.cart.length === 0) {
+    // PayPal's buttons call the API with fetch, which needs JSON, not a redirect to a page.
+    if (req.path.startsWith('/api/')) {
+      return res.status(409).json({ error: 'Your cart is empty.', redirect: '/cart' });
+    }
     return res.redirect('/cart');
   }
   next();
@@ -273,6 +277,8 @@ app.get('/payment', requireCart, (req, res) => {
   const paypalClientId = (process.env.PAYPAL_CLIENT_ID || '').trim();
   const paypalClientSecret = (process.env.PAYPAL_CLIENT_SECRET || '').trim();
   const paypalReady = hasConfiguredValue(paypalClientId) && hasConfiguredValue(paypalClientSecret);
+  // Keeps the Back button from showing PayPal buttons for an order that is already placed.
+  res.set('Cache-Control', 'no-store');
   res.render('pages/payment', {
     total,
     cart: req.session.cart,
